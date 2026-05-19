@@ -10,6 +10,19 @@ export default function Admin({ showToast }) {
   const [sel, setSel] = useState(null);
   const [grading, setGrading] = useState({});
 
+  const handleStudentSelect = (student) => {
+    const isAlreadySelected = sel?.id === student.id;
+    setSel(isAlreadySelected ? null : student);
+    if (!isAlreadySelected && window.innerWidth <= 900) {
+      setTimeout(() => {
+        const element = document.getElementById("admin-details-panel");
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
+    }
+  };
+
   const getStats = (s) => {
     const subs = submissions.filter(x => x.userId === s.id);
     const graded = subs.filter(x => x.grade != null);
@@ -37,14 +50,14 @@ export default function Admin({ showToast }) {
   };
 
   return (
-    <div className="fade-up" style={{ padding: "32px 36px" }}>
+    <div className="fade-up container-padding">
       <div style={{ marginBottom: 28 }}>
         <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 24, fontWeight: 700, marginBottom: 4, color: "var(--text-app)" }}>⚡ Admin Panel</h1>
         <p style={{ color: "var(--text-aside)", fontSize: 14 }}>Monitor students and grade submissions</p>
       </div>
 
       {/* Summary */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14, marginBottom: 26 }}>
+      <div className="grid-stats" style={{ marginBottom: 26 }}>
         {[
           { label: "Total Students", value: students.length, color: "#4f46e5", icon: "👥" },
           { label: "Total Courses", value: courses.length, color: "#d97706", icon: "📚" },
@@ -63,7 +76,7 @@ export default function Admin({ showToast }) {
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.7fr", gap: 20, alignItems: "start" }}>
+      <div className="grid-admin-split" style={{ alignItems: "start" }}>
         {/* Student list */}
         <div className="card" style={{ padding: 22 }}>
           <h3 style={{ fontWeight: 700, fontSize: 15, marginBottom: 16, color: "var(--text-app)" }}>Students</h3>
@@ -71,7 +84,7 @@ export default function Admin({ showToast }) {
             {students.map(s => {
               const st = getStats(s); const ac = sel?.id === s.id;
               return (
-                <div key={s.id} onClick={() => setSel(ac ? null : s)}
+                <div key={s.id} onClick={() => handleStudentSelect(s)}
                   style={{ padding: "12px 14px", background: ac ? "rgba(99, 102, 241, 0.05)" : "var(--student-item-bg)", border: `1px solid ${ac ? "#6366f1" : "var(--student-item-border)"}`, borderRadius: 12, cursor: "pointer", transition: "all .15s" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
                     <div style={{ width: 32, height: 32, borderRadius: "50%", background: "linear-gradient(135deg,#4f46e5,#8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#fff", flexShrink: 0 }}>{s.avatar}</div>
@@ -91,7 +104,7 @@ export default function Admin({ showToast }) {
         </div>
 
         {/* Detail + grading */}
-        <div className="card" style={{ padding: 24, maxHeight: "72vh", overflowY: "auto" }}>
+        <div id="admin-details-panel" className="card" style={{ padding: 24, maxHeight: "72vh", overflowY: "auto" }}>
           {!sel
             ? <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: 200, color: "var(--text-placeholder)", gap: 10 }}>
               <span style={{ fontSize: 48 }}>👈</span>
@@ -111,7 +124,7 @@ export default function Admin({ showToast }) {
                     </div>
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10, marginBottom: 20 }}>
+                  <div className="grid-admin-stats" style={{ marginBottom: 20 }}>
                     {[["Avg Score", `${st.avg || "--"}${st.avg ? "%" : ""}`, st.avg >= 80 ? "#16a34a" : st.avg >= 60 ? "#d97706" : "#dc2626"],
                     ["Submitted", st.subs, "#4f46e5"], ["Pending", st.pending, "#d97706"]].map(([l, v, c]) => (
                       <div key={l} style={{ background: "var(--student-item-bg)", borderRadius: 10, padding: "10px", textAlign: "center", border: "1px solid var(--student-item-border)" }}>
@@ -161,7 +174,7 @@ export default function Admin({ showToast }) {
                           )}
 
                           {/* Grading */}
-                          <div style={{ display: "flex", gap: 8, alignItems: "flex-end" }}>
+                          <div className="admin-grade-row">
                             <div style={{ width: 90 }}>
                               <label className="lbl">SCORE (0-100)</label>
                               <input className="inp" type="number" min={0} max={100} placeholder="85"

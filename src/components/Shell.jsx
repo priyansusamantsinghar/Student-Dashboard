@@ -1,4 +1,8 @@
+import { useState } from "react";
+
 export default function Shell({ user, page, nav, logout, theme, setTheme, children }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   const links = user.role === "admin"
     ? [{ id: "admin", icon: "⚡", label: "Admin Panel" }]
     : [
@@ -7,31 +11,50 @@ export default function Shell({ user, page, nav, logout, theme, setTheme, childr
       { id: "assignments", icon: "📝", label: "Assignments" },
     ];
 
+  const closeSidebar = () => setMobileOpen(false);
+
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
-      <aside style={{
-        width: 220,
-        background: "var(--bg-aside)",
-        borderRight: "1px solid var(--border-aside)",
-        display: "flex",
-        flexDirection: "column",
-        position: "sticky",
-        top: 0,
-        height: "100vh",
-        flexShrink: 0,
-        transition: "background-color 0.3s ease, border-color 0.3s ease"
-      }}>
-        <div style={{ padding: "22px 18px 16px", borderBottom: "1px solid var(--border-divider)" }}>
+    <div className="shell-layout">
+      {/* Mobile Glassmorphic Overlay Backdrop */}
+      <div
+        className={`mobile-overlay ${mobileOpen ? "open" : ""}`}
+        onClick={closeSidebar}
+      />
+
+      <aside className={`shell-sidebar ${mobileOpen ? "open" : ""}`}>
+        <div style={{ padding: "22px 18px 16px", borderBottom: "1px solid var(--border-divider)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
             <span style={{ fontSize: 22 }}>🚀</span>
             <span className="gt-logo" style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: 17 }}>Skylent</span>
           </div>
+          {/* Mobile close button inside drawer */}
+          <button
+            onClick={closeSidebar}
+            style={{
+              display: "none",
+              background: "transparent",
+              border: "none",
+              color: "var(--text-aside)",
+              fontSize: 18,
+              cursor: "pointer",
+            }}
+            className="burger-btn"
+          >
+            ✕
+          </button>
         </div>
 
         <nav style={{ flex: 1, padding: "16px 10px", display: "flex", flexDirection: "column", gap: 3 }}>
           <p style={{ fontSize: 10, color: "var(--sidebar-category)", fontWeight: 700, padding: "0 10px", marginBottom: 8, letterSpacing: 1.2 }}>MENU</p>
           {links.map(l => (
-            <div key={l.id} className={`sl ${page === l.id ? "act" : ""}`} onClick={() => nav(l.id)}>
+            <div
+              key={l.id}
+              className={`sl ${page === l.id ? "act" : ""}`}
+              onClick={() => {
+                nav(l.id);
+                closeSidebar();
+              }}
+            >
               <span style={{ fontSize: 17 }}>{l.icon}</span>
               <span>{l.label}</span>
             </div>
@@ -80,7 +103,25 @@ export default function Shell({ user, page, nav, logout, theme, setTheme, childr
         </div>
       </aside>
 
-      <main style={{ flex: 1, overflowY: "auto", background: "var(--bg-app)", transition: "background-color 0.3s ease" }}>{children}</main>
+      {/* Main Panel Content Area */}
+      <div className="shell-main">
+        {/* Mobile Header Sticky Bar */}
+        <header className="mobile-header">
+          <button className="burger-btn" onClick={() => setMobileOpen(true)} title="Open Menu">
+            ☰
+          </button>
+          <div className="mobile-brand-container">
+            <span style={{ fontSize: 20 }}>🚀</span>
+            <span className="gt-logo mobile-brand-text">Skylent</span>
+          </div>
+          <div style={{
+            width: 34, height: 34, borderRadius: "50%", background: "linear-gradient(135deg,#4f46e5,#8b5cf6)",
+            display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, color: "#fff", flexShrink: 0
+          }}>{user.avatar}</div>
+        </header>
+
+        {children}
+      </div>
     </div>
   );
 }

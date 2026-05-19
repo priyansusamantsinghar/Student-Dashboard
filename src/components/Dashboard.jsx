@@ -18,13 +18,13 @@ export default function Dashboard({ user, nav }) {
   ];
 
   return (
-    <div className="fade-up" style={{ padding: "32px 36px" }}>
+    <div className="fade-up container-padding">
       <div style={{ marginBottom: 28 }}>
         <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 26, fontWeight: 700, marginBottom: 4, color: "var(--text-app)" }}>Good day, {user.name.split(" ")[0]} 👋</h1>
         <p style={{ color: "var(--text-aside)", fontSize: 14 }}>Here's your learning snapshot.</p>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14, marginBottom: 26 }}>
+      <div className="grid-stats" style={{ marginBottom: 26 }}>
         {stats.map((s, i) => (
           <div key={i} className="card fade-up" style={{ padding: 20, animationDelay: `${i * 0.07}s` }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
@@ -38,7 +38,7 @@ export default function Dashboard({ user, nav }) {
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 18 }}>
+      <div className="grid-dashboard-split">
         <div className="card" style={{ padding: 24 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
             <h3 style={{ fontWeight: 700, fontSize: 16, color: "var(--text-app)" }}>My Courses</h3>

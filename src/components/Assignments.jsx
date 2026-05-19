@@ -65,8 +65,8 @@ export default function Assignments({ user, showToast, nav }) {
   };
 
   return (
-    <div className="fade-up" style={{ padding: "32px 36px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28 }}>
+    <div className="fade-up container-padding">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28, flexWrap: "wrap", gap: 12 }}>
         <div>
           <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 24, fontWeight: 700, marginBottom: 4, color: "var(--text-app)" }}>📝 Assignments</h1>
           <p style={{ color: "var(--text-aside)", fontSize: 14 }}>Track and submit your coursework</p>
@@ -156,38 +156,40 @@ export default function Assignments({ user, showToast, nav }) {
           const over = d < 0;
           const bc = sub ? (sub.grade != null ? "#10b981" : "#f59e0b") : (over ? "#dc2626" : "#6366f1");
           return (
-            <div key={a.id} className="card" style={{ padding: 18, display: "flex", alignItems: "flex-start", gap: 16, borderLeft: `4px solid ${bc}` }}>
-              <div style={{ width: 44, height: 44, borderRadius: 12, background: course?.color + "10", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0, marginTop: 2 }}>{course?.emoji}</div>
-              <div style={{ flex: 1 }}>
-                <p style={{ fontWeight: 600, fontSize: 14, marginBottom: 2, color: "var(--text-app)" }}>{a.title}</p>
-                <p style={{ color: "var(--text-aside)", fontSize: 12, marginBottom: 4 }}>{course?.title} • Due {fmtDate(a.due)}</p>
-                {sub?.text && <p style={{ fontSize: 12, color: "var(--sub-desc-text)", background: "var(--sub-desc-bg)", padding: "6px 10px", borderRadius: 8, marginBottom: 4, border: "1px solid var(--sub-desc-border)" }}>💬 {sub.text}</p>}
-                {sub?.fileName && (
-                  <button onClick={() => download(sub)}
-                    style={{ background: "rgba(99, 102, 241, 0.05)", border: "1px solid rgba(99, 102, 241, 0.1)", borderRadius: 7, color: "#4f46e5", padding: "5px 10px", fontSize: 11, fontWeight: 600, marginTop: 2 }}>
-                    📎 {sub.fileName} {sub.fileSize ? `· ${fmtBytes(sub.fileSize)}` : ""} — Download ↓
-                  </button>
-                )}
-                {sub?.feedback && <p style={{ fontSize: 11, color: "#16a34a", marginTop: 5, fontWeight: 500 }}>💬 Feedback: {sub.feedback}</p>}
-                
-                {/* Direct Action Button to Submit */}
-                {!sub && (
-                  <div style={{ marginTop: 8 }}>
-                    <button className={over ? "btn-g" : "btn-p"} 
-                      style={{ 
-                        fontSize: 12, 
-                        padding: "6px 14px", 
-                        borderColor: over ? "#dc2626" : "", 
-                        color: over ? "#dc2626" : "#fff",
-                        background: over ? "rgba(220, 38, 38, 0.04)" : ""
-                      }} 
-                      onClick={() => openModal(a)}>
-                      {over ? "⚠️ Submit Late →" : "Submit Work →"}
+            <div key={a.id} className="card assignment-card" style={{ borderLeft: `4px solid ${bc}` }}>
+              <div style={{ display: "flex", gap: 16, alignItems: "flex-start", flex: 1 }}>
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: course?.color + "10", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0, marginTop: 2 }}>{course?.emoji}</div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <p style={{ fontWeight: 600, fontSize: 14, marginBottom: 2, color: "var(--text-app)" }}>{a.title}</p>
+                  <p style={{ color: "var(--text-aside)", fontSize: 12, marginBottom: 4 }}>{course?.title} • Due {fmtDate(a.due)}</p>
+                  {sub?.text && <p style={{ fontSize: 12, color: "var(--sub-desc-text)", background: "var(--sub-desc-bg)", padding: "6px 10px", borderRadius: 8, marginBottom: 4, border: "1px solid var(--sub-desc-border)" }}>💬 {sub.text}</p>}
+                  {sub?.fileName && (
+                    <button onClick={() => download(sub)}
+                      style={{ background: "rgba(99, 102, 241, 0.05)", border: "1px solid rgba(99, 102, 241, 0.1)", borderRadius: 7, color: "#4f46e5", padding: "5px 10px", fontSize: 11, fontWeight: 600, marginTop: 2 }}>
+                      📎 {sub.fileName} {sub.fileSize ? `· ${fmtBytes(sub.fileSize)}` : ""} — Download ↓
                     </button>
-                  </div>
-                )}
+                  )}
+                  {sub?.feedback && <p style={{ fontSize: 11, color: "#16a34a", marginTop: 5, fontWeight: 500 }}>💬 Feedback: {sub.feedback}</p>}
+                  
+                  {/* Direct Action Button to Submit */}
+                  {!sub && (
+                    <div style={{ marginTop: 8 }}>
+                      <button className={over ? "btn-g" : "btn-p"} 
+                        style={{ 
+                          fontSize: 12, 
+                          padding: "6px 14px", 
+                          borderColor: over ? "#dc2626" : "", 
+                          color: over ? "#dc2626" : "#fff",
+                          background: over ? "rgba(220, 38, 38, 0.04)" : ""
+                        }} 
+                        onClick={() => openModal(a)}>
+                        {over ? "⚠️ Submit Late →" : "Submit Work →"}
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
-              <div style={{ textAlign: "right", flexShrink: 0, minWidth: 110 }}>
+              <div className="assignment-right">
                 {sub
                   ? sub.grade != null
                     ? <><span className="badge" style={{ background: "#10b98110", color: "#16a34a", display: "block", marginBottom: 5 }}>✓ Graded</span>

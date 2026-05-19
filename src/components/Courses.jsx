@@ -24,7 +24,7 @@ export default function Courses({ user, showToast }) {
     .filter(c => c.title.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="fade-up" style={{ padding: "32px 36px" }}>
+    <div className="fade-up container-padding">
       <div style={{ marginBottom: 24 }}>
         <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 24, fontWeight: 700, marginBottom: 4, color: "var(--text-app)" }}>📚 Course Library</h1>
         <p style={{ color: "var(--text-aside)", fontSize: 14 }}>Explore and enroll in courses</p>
@@ -41,7 +41,7 @@ export default function Courses({ user, showToast }) {
           ))}
         </div>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 18 }}>
+      <div className="grid-courses">
         {filtered.map((c, i) => {
           const enrolled = user.enrolled.includes(c.id);
           return (

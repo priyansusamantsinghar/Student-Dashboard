@@ -107,7 +107,7 @@ export default function Login({ setUser, nav, showToast, theme, setTheme }) {
             title={`${t.charAt(0).toUpperCase() + t.slice(1)} Theme`}
           >
             <span>{emoji}</span>
-            <span style={{ textTransform: "capitalize" }}>{t}</span>
+            <span className="theme-btn-text" style={{ textTransform: "capitalize" }}>{t}</span>
           </button>
         ))}
       </div>
